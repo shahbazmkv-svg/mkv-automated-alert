@@ -19154,6 +19154,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011364-OLEK-Ferrari": {
+      "thread_ts": "1795888837.911319",
+      "end_date": "2027-01-18",
+      "plate": "97019",
+      "customer": "Oleksii Serdiuchenko",
+      "vehicle": "Ferrari Purosangue",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2027-01-12"
     }
   }
 }
