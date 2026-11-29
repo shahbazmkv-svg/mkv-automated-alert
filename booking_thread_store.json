@@ -19169,6 +19169,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011365-HEMI-Mercedes-Benz": {
+      "thread_ts": "1795938327.709529",
+      "end_date": "2026-12-01",
+      "plate": "66789",
+      "customer": "Hemi Thomas Reiri",
+      "vehicle": "Mercedes-Benz Mercedes G3 (Brabus)",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-11-29"
     }
   }
 }
