@@ -19184,6 +19184,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011366-ABDU-Land Rover": {
+      "thread_ts": "1795943726.016129",
+      "end_date": "2026-12-29",
+      "plate": "68620",
+      "customer": "Abdul Saud Abdul Bari",
+      "vehicle": "Land Rover Range Rover Velar",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-11-29"
     }
   }
 }
