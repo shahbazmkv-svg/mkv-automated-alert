@@ -19229,6 +19229,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011369-YASM-Land Rover": {
+      "thread_ts": "1795975239.217609",
+      "end_date": "2026-12-14",
+      "plate": "77540",
+      "customer": "Yasmin Khan",
+      "vehicle": "Land Rover Svr",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-11-30"
     }
   }
 }
