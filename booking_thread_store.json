@@ -19289,6 +19289,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011374-KIRI-Toyota": {
+      "thread_ts": "1796052636.990439",
+      "end_date": "2026-12-04",
+      "plate": "31727",
+      "customer": "Kirill Shramko",
+      "vehicle": "Toyota Land Cruiser",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-01"
     }
   }
 }
