@@ -19244,6 +19244,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011370-CARS-Chevrolet": {
+      "thread_ts": "1796031932.409469",
+      "end_date": "2026-12-01",
+      "plate": "72712",
+      "customer": "Cars And Parts - Fzco",
+      "vehicle": "Chevrolet Corvette",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-11-30"
     }
   }
 }
