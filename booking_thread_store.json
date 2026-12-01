@@ -19364,6 +19364,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011379-VASI-Ferrari": {
+      "thread_ts": "1796112040.302919",
+      "end_date": "2026-12-03",
+      "plate": "8463",
+      "customer": "Vasile Daniel Istrate",
+      "vehicle": "Ferrari 2024",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-02"
     }
   }
 }
