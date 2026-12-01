@@ -19349,6 +19349,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011378-FAST-Ford": {
+      "thread_ts": "1796109328.811149",
+      "end_date": "2026-12-03",
+      "plate": "15789",
+      "customer": "Faster Rent A Car Llc",
+      "vehicle": "Ford Mustang Coupe",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-01"
     }
   }
 }
