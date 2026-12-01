@@ -19253,7 +19253,7 @@
       "vehicle": "Chevrolet Corvette",
       "delivery_alerted": false,
       "pickup_alerted": true,
-      "closed": false,
+      "closed": true,
       "start_date": "2026-11-30",
       "delivery_ts": null,
       "pickup_ts": null,
@@ -19394,6 +19394,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011381-FLUX-Porsche": {
+      "thread_ts": "1796138131.800729",
+      "end_date": "2026-12-08",
+      "plate": "42165",
+      "customer": "Fluxe Rent A Car Co Llc",
+      "vehicle": "Porsche 911 Turbo",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-01"
     }
   }
 }
