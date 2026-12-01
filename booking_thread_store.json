@@ -19424,6 +19424,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "000-Elen-Audi": {
+      "thread_ts": "1796145331.458149",
+      "end_date": "2026-12-03",
+      "plate": "89438",
+      "customer": "Elena Iarulina",
+      "vehicle": "Audi A6",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-02"
     }
   }
 }
