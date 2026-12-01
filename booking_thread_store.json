@@ -19379,6 +19379,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011380-DEEP-Chevrolet": {
+      "thread_ts": "1796134529.986379",
+      "end_date": "2026-12-03",
+      "plate": "72712",
+      "customer": "Deepanshu Batra",
+      "vehicle": "Chevrolet Corvette",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-01"
     }
   }
 }
