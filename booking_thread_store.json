@@ -19469,6 +19469,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011386-VASI-Porsche": {
+      "thread_ts": "1796196640.669499",
+      "end_date": "2026-12-03",
+      "plate": "64545",
+      "customer": "Vasile Daniel Istrate",
+      "vehicle": "Porsche Cayman Gt4 Rs",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-02"
     }
   }
 }
