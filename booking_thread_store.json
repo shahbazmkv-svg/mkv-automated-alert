@@ -19484,6 +19484,28 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011388-NAVE-Jetour": {
+      "thread_ts": "1796202931.722169",
+      "end_date": "2027-01-01",
+      "plate": "78242",
+      "customer": "Naveed Ur Rehman Hassan Khan",
+      "vehicle": "Jetour T2",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-02"
+    },
+    "0011387-NAVE-Audi": {
+      "thread_ts": "1796202940.691879",
+      "end_date": "2027-01-01",
+      "plate": "92156",
+      "customer": "Naveed Ur Rehman Hassan Khan",
+      "vehicle": "Audi A6",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-02"
     }
   }
 }
