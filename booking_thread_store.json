@@ -19454,6 +19454,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011384-MIKH-Jetour": {
+      "thread_ts": "1796184041.532909",
+      "end_date": "2026-12-03",
+      "plate": "78242",
+      "customer": "Mikhail Zaitsev",
+      "vehicle": "Jetour T2",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-02"
     }
   }
 }
