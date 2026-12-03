@@ -19724,6 +19724,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011404-MALA-Porsche": {
+      "thread_ts": "1796313639.932509",
+      "end_date": "2026-12-04",
+      "plate": "64545",
+      "customer": "Malak Al Ameri",
+      "vehicle": "Porsche Cayman Gt4 Rs",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-03"
     }
   }
 }
