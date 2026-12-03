@@ -19562,12 +19562,12 @@
     },
     "0011392-WESL-Porsche": {
       "thread_ts": "1796276728.179679",
-      "end_date": "2026-12-04",
+      "end_date": "2026-12-05",
       "plate": "64545",
       "customer": "Wesley Antonius Petrus Verdaasdonk",
       "vehicle": "Porsche Cayman Gt4 Rs",
       "delivery_alerted": false,
-      "pickup_alerted": true,
+      "pickup_alerted": false,
       "closed": false,
       "start_date": "2026-12-03",
       "delivery_ts": null,
@@ -19694,6 +19694,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011402-SAM -Ferrari": {
+      "thread_ts": "1796304632.800899",
+      "end_date": "2026-12-05",
+      "plate": "97019",
+      "customer": "Sam Louis Gregory",
+      "vehicle": "Ferrari Purosangue",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-04"
     }
   }
 }
