@@ -19664,6 +19664,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011399-JOHN-Chevrolet": {
+      "thread_ts": "1796300137.408979",
+      "end_date": "2027-01-03",
+      "plate": "78042",
+      "customer": "John Alex Githua Mwangi",
+      "vehicle": "Chevrolet Tahoe",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-30"
     }
   }
 }
