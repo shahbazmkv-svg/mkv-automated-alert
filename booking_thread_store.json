@@ -19574,6 +19574,28 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011393-WESL-Ford": {
+      "thread_ts": "1796280327.944559",
+      "end_date": "2026-12-05",
+      "plate": "15789",
+      "customer": "Wesley Antonius Petrus Verdaasdonk",
+      "vehicle": "Ford Mustang Coupe",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-04"
+    },
+    "0011394-SATN-Mercedes-Benz": {
+      "thread_ts": "1796280337.267289",
+      "end_date": "2026-12-04",
+      "plate": "66789",
+      "customer": "Satnam Singh Harbans Singh",
+      "vehicle": "Mercedes-Benz Mercedes G3 (Brabus)",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-03"
     }
   }
 }
