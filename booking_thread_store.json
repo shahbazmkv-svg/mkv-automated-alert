@@ -19619,6 +19619,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011396-FEDO-Ford": {
+      "thread_ts": "1796284839.255699",
+      "end_date": "2026-12-04",
+      "plate": "77490",
+      "customer": "Fedor F0Menko",
+      "vehicle": "Ford Mustang Coupe",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-03"
     }
   }
 }
