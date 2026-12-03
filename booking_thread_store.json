@@ -19739,6 +19739,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011405-PAVE-Ford": {
+      "thread_ts": "1796331639.071159",
+      "end_date": "2026-12-05",
+      "plate": "15789",
+      "customer": "Pavel Zvychaynyy",
+      "vehicle": "Ford Mustang Coupe",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-04"
     }
   }
 }
