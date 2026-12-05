@@ -19874,6 +19874,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011415-VELV-McLaren": {
+      "thread_ts": "1796501726.886929",
+      "end_date": "2026-12-07",
+      "plate": "47041",
+      "customer": "Velvet Key Car Rental Llc Soc",
+      "vehicle": "Mclaren Spider Artura",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-06"
     }
   }
 }
