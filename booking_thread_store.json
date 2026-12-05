@@ -19748,7 +19748,7 @@
       "vehicle": "Ford Mustang Coupe",
       "delivery_alerted": false,
       "pickup_alerted": true,
-      "closed": false,
+      "closed": true,
       "start_date": "2026-12-04",
       "delivery_ts": null,
       "pickup_ts": null,
@@ -19852,9 +19852,13 @@
       "customer": "Jad Rodolphe El Haddad",
       "vehicle": "Chevrolet Corvette",
       "delivery_alerted": false,
-      "pickup_alerted": false,
+      "pickup_alerted": true,
       "closed": false,
-      "start_date": "2026-12-05"
+      "start_date": "2026-12-05",
+      "delivery_ts": null,
+      "pickup_ts": null,
+      "closed_ts": null,
+      "extension_ts_list": []
     }
   }
 }
