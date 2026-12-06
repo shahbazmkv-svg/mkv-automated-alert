@@ -19899,7 +19899,22 @@
       "delivery_alerted": false,
       "pickup_alerted": false,
       "closed": false,
-      "start_date": "2026-12-19"
+      "start_date": "2026-12-19",
+      "delivery_ts": null,
+      "pickup_ts": null,
+      "closed_ts": null,
+      "extension_ts_list": []
+    },
+    "0011417-222 -Ferrari": {
+      "thread_ts": "1796553926.777399",
+      "end_date": "2026-12-07",
+      "plate": "97019",
+      "customer": "222 Car Rental Llc",
+      "vehicle": "Ferrari Purosangue",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-06"
     }
   }
 }
