@@ -19919,6 +19919,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011418-AHME-Audi": {
+      "thread_ts": "1796563834.589709",
+      "end_date": "2026-12-10",
+      "plate": "89438",
+      "customer": "Ahmet Guk",
+      "vehicle": "Audi A6",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-06"
     }
   }
 }
