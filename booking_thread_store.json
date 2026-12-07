@@ -19934,6 +19934,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011419-SAHI-Lamborghini": {
+      "thread_ts": "1796649331.810609",
+      "end_date": "2026-12-10",
+      "plate": "8756",
+      "customer": "Sahil Narang Triloki Nath Narang",
+      "vehicle": "Lamborghini 2023",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-07"
     }
   }
 }
