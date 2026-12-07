@@ -19949,6 +19949,28 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011420-BURA-Ford": {
+      "thread_ts": "1796656527.944279",
+      "end_date": "2026-12-15",
+      "plate": "15789",
+      "customer": "Burak Ciftci",
+      "vehicle": "Ford Mustang Coupe",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-10"
+    },
+    "0011421-FAST-Chevrolet": {
+      "thread_ts": "1796656538.753549",
+      "end_date": "2026-12-14",
+      "plate": "72712",
+      "customer": "Faster Rent A Car",
+      "vehicle": "Chevrolet Corvette",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-07"
     }
   }
 }
