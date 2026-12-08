@@ -20019,6 +20019,21 @@
       "delivery_alerted": false,
       "pickup_alerted": false,
       "closed": false,
+      "start_date": "2026-12-08",
+      "delivery_ts": null,
+      "pickup_ts": null,
+      "closed_ts": null,
+      "extension_ts_list": []
+    },
+    "0011425-MAHB-Ferrari": {
+      "thread_ts": "1796733926.949349",
+      "end_date": "2026-12-09",
+      "plate": "97019",
+      "customer": "Mahboob Exotic Car Rental Llc",
+      "vehicle": "Ferrari Purosangue",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
       "start_date": "2026-12-08"
     }
   }
