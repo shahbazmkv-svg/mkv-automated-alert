@@ -20039,6 +20039,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011426-ABEA-Mercedes-Benz": {
+      "thread_ts": "1796749240.706639",
+      "end_date": "2027-01-05",
+      "plate": "19503",
+      "customer": "Abear Tamimi Fadili",
+      "vehicle": "Mercedes-Benz Glb 250",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-21"
     }
   }
 }
