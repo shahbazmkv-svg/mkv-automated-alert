@@ -1,61 +1,5 @@
 {
  "convs": {
-  "6adb03fd6fab570c62b80ae3": {
-   "agent": "Tapan-MKV",
-   "channel": "Main",
-   "contact": "6adb03fd6fab570c62b80ada",
-   "date": "2026-10-23",
-   "status": "CLOSE"
-  },
-  "6adb1c147ff3a8f5cb54ab32": {
-   "agent": "Unassigned",
-   "channel": "Main",
-   "contact": "6adb1c147ff3a8f5cb54ab29",
-   "date": "2026-10-23",
-   "status": "OPEN"
-  },
-  "6adb1c338c7fbacdff2acd46": {
-   "agent": "Tapan-MKV",
-   "channel": "Main",
-   "contact": "6adb1c338c7fbacdff2acd3d",
-   "date": "2026-10-23",
-   "status": "CLOSE"
-  },
-  "6adb8639c8a720aa9e9bc34a": {
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6ad5fb35e73fa3a6d9983d1b",
-   "date": "2026-10-23",
-   "status": "OPEN"
-  },
-  "6adb8ad277bf718ef6a37d39": {
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6adb8ad177bf718ef6a37d30",
-   "date": "2026-10-23",
-   "status": "OPEN"
-  },
-  "6adb928a77bf718ef6a49f4a": {
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6ad51f19dbe72b1228a60246",
-   "date": "2026-10-23",
-   "status": "OPEN"
-  },
-  "6adb98e52a7fa49d77085e18": {
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6adb98e42a7fa49d77085e0f",
-   "date": "2026-10-23",
-   "status": "OPEN"
-  },
-  "6adb9bff77bf718ef6a5d7c6": {
-   "agent": "MKV Luxury",
-   "channel": "Main",
-   "contact": "6adb9bff77bf718ef6a5d7bd",
-   "date": "2026-10-23",
-   "status": "CLOSE"
-  },
   "6adbbf0f77bf718ef6a8f17a": {
    "agent": "Unassigned",
    "channel": "Main",
@@ -460,7 +404,7 @@
    "channel": "Car Rental",
    "contact": "676ff02dd4ecc801a294dbf1",
    "date": "2026-10-27",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6ae0884a08d3bc62dcc77674": {
    "agent": "Tapan-MKV",
@@ -4835,14 +4779,14 @@
   "6b0b48076c6725957ed171d1": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b0b48076c6725957ed171c8",
    "date": "2026-11-29",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b0b4863f955d9232d80619b": {
    "agent": "Unassigned",
@@ -7071,13 +7015,13 @@
    "status": "CLOSE"
   },
   "6b158892e335df44f479754c": {
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b158892e335df44f4797543",
    "date": "2026-12-06",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b158ea54c3ff559ba83a5eb": {
    "agent": "Rafithath-MKV",
@@ -7166,14 +7110,14 @@
   "6b15a44fddf12dbc9066d3bd": {
    "ad_id": "120254660625400572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b15a44fddf12dbc9066d3b4",
    "date": "2026-12-06",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b15a81cddf12dbc90672458": {
    "ad_id": "120254660625420572",
@@ -7194,7 +7138,7 @@
    "date": "2026-12-06",
    "first_text": "Oh, for sure! Hands down, the Bentley Bentayga Mansory. It’s a beautiful spec. H",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b15ac164e70e915eaf80205": {
    "ad_id": "120253071049490594",
@@ -7247,26 +7191,26 @@
   "6b15bac5ddf12dbc90685477": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b15bac5ddf12dbc9068546e",
    "date": "2026-12-06",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Facebook",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b15bd464e70e915eaf8baa7": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b15bd464e70e915eaf8ba9e",
    "date": "2026-12-06",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b15e1a8e335df44f47fc179": {
    "agent": "Unassigned",
@@ -7284,7 +7228,7 @@
    "date": "2026-12-07",
    "first_text": "UID:2YJsDx Thank you for reaching MKV Luxury. Please enter your message below:",
    "origin": "website",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b15fb47e335df44f48061fa": {
    "ad_id": "120254660625420572",
@@ -7301,26 +7245,26 @@
   "6b1623aa4c3ff559ba8912f4": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Bot: RTO MKV",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b1623aa4c3ff559ba8912e6",
    "date": "2026-12-07",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b16258e4e70e915eafbfedc": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b16258e4e70e915eafbfed3",
    "date": "2026-12-07",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b165751ddf12dbc907533d8": {
    "agent": "Reham-MKV",
@@ -7329,8 +7273,380 @@
    "date": "2026-12-07",
    "first_text": "Hi, I would like to reserve a car.",
    "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b166421ddf12dbc90780901": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b166421ddf12dbc907808f8",
+   "date": "2026-12-07",
+   "first_text": "Hi, I'd like to rent a luxury car",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1676f0ddf12dbc907bfa76": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1676f0ddf12dbc907bfa69",
+   "date": "2026-12-07",
+   "first_text": "Hey!\n\nI’m Zulfa from Zyrex Media. We help businesses grow their brand, strengthe",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1677054e70e915ea095ac4": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b1677054e70e915ea095abb",
+   "date": "2026-12-07",
+   "first_text": "Hello i was wondering what the age requirement is?",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b167bd90a5ce62babda2c09": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b12b241a81f5050a316dd41",
+   "date": "2026-12-07",
+   "first_text": "yes",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b167db40a5ce62babda6e96": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b167db30a5ce62babda6e8d",
+   "date": "2026-12-07",
+   "first_text": "Hello! We are a professional car detailing company offering B2B services for ren",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1688a31071ad033935f576": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b1688a31071ad033935f56d",
+   "date": "2026-12-07",
+   "first_text": "Hi, I have a quick question. 😊\n\nI’m sure you get this question quite often, but ",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b168c25127f508eaed61efb": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "MKV Luxury",
+   "channel": "Rent to Own",
+   "contact": "6b168c25127f508eaed61eed",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "CLOSE"
+  },
+  "6b168f7ca4ea92a4620f97a9": {
+   "ad_id": "120253071269750594",
+   "ad_name": "Mercedes G63 from AED 1,399/day",
+   "agent": "Reham-MKV",
+   "channel": "Car Rental",
+   "contact": "6b168f7ca4ea92a4620f979f",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b1696a648c55a24c4de9fc1": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1696a648c55a24c4de9fb8",
+   "date": "2026-12-07",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b169a9aeaa0fb2d0ee02519": {
+   "ad_id": "120253071269750594",
+   "ad_name": "Mercedes G63 from AED 1,399/day",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b169a9aeaa0fb2d0ee02509",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b16a04b48c55a24c4e06d05": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b16a04b48c55a24c4e06cfc",
+   "date": "2026-12-07",
+   "first_text": "Hello,\n\nWe are VORIX Premium Car care , a premium car care and detailing studio ",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16a059355f50c5e6c26b5c": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "69e396ace5639d1eab715ce7",
+   "date": "2026-12-07",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16a2da48c55a24c4e0d674": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b16a2da48c55a24c4e0d66b",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b16a403355f50c5e6c331f5": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b16a403355f50c5e6c331ec",
+   "date": "2026-12-07",
+   "first_text": "Hello! I want to rent a car",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b16a6e0eaa0fb2d0ee28ca3": {
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b16a6e0eaa0fb2d0ee28c9a",
+   "date": "2026-12-07",
+   "first_text": "Hi, I'm interested in Rent to Own",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16a6f83276e57f561fe228": {
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b16a6f83276e57f561fe21f",
+   "date": "2026-12-07",
+   "first_text": "Hi, I'm interested in Rent to Own",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16abd411fc011c4e72c402": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b16abd411fc011c4e72c3f9",
+   "date": "2026-12-07",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16b53c12eaed2188b9592d": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b16b53c12eaed2188b95924",
+   "date": "2026-12-07",
+   "first_text": "UID:AKYMDF Thank you for reaching MKV Luxury. Please enter your message below:",
+   "origin": "website",
+   "status": "OPEN"
+  },
+  "6b16be3252409ebcce17fb23": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b16be3252409ebcce17fb1a",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b16c2c611fc011c4e77559c": {
+   "agent": "Unassigned",
+   "channel": "Instagram",
+   "contact": "6947a71d167d531f0f146bb2",
+   "date": "2026-12-07",
+   "first_text": "Hello how are you doing ?\nDo you have any cyber truck for rent\nI need for music ",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16c32d52e0cd479728d3ec": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b16c32d52e0cd479728d3e3",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b16c7c4b406755763d3566c": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b16c7c4b406755763d35663",
+   "date": "2026-12-07",
+   "first_text": "Hello, hope you're doing well. I'm a student in Dubai with a UAE driving licence",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16cbbd52e0cd47972a4e83": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6aab5b369041e370e2faddd4",
+   "date": "2026-12-07",
+   "first_text": "Hello! I hope you're doing well.\n\nMy name is Mae, and I'm a Virtual Assistant fr",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16ccbeb406755763d3cf10": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b16ccbeb406755763d3cf07",
+   "date": "2026-12-07",
+   "first_text": "Hello,\n\nI am interested in renting a supercar, such as a Lamborghini or Ferrari,",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16e05812eaed2188bf1548": {
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b16e05812eaed2188bf153f",
+   "date": "2026-12-07",
+   "first_text": "Hello!",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16ee0752409ebcce1f849e": {
+   "agent": "Unassigned",
+   "channel": "Instagram",
+   "contact": "6b16ee0752409ebcce1f8493",
+   "date": "2026-12-07",
+   "first_text": "Welcome to Fluency Essentials, Are you interested to learn Emirati Dalect?",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16f48852409ebcce202f26": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b16f48852409ebcce202f1d",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b16fae712eaed2188c13070": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b16fae712eaed2188c13067",
+   "date": "2026-12-07",
+   "first_text": "Bonjour,\n\nJe serai à Dubaï du 22 décembre 2026 au 4 janvier 2027 et je souhaite ",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b16ff8552409ebcce213edb": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b16ff8552409ebcce213ed2",
+   "date": "2026-12-07",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b171af6898f36034e24876c": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b171af6898f36034e248763",
+   "date": "2026-12-08",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b17597312eaed2188c4220c": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b17597312eaed2188c42203",
+   "date": "2026-12-08",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b177732c94a95eb013fa694": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b177732c94a95eb013fa68b",
+   "date": "2026-12-08",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b177d59c84df81f4de0bde9": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b177d59c84df81f4de0bde0",
+   "date": "2026-12-08",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Meta",
+   "status": "OPEN"
+  },
+  "6b177fb1070055584b0b707a": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b177fb1070055584b0b7071",
+   "date": "2026-12-08",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b178c300ef65177920bd077": {
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b178c300ef65177920bd06b",
+   "date": "2026-12-08",
+   "first_text": "السلام عليكم",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b17a52dc84df81f4de642c5": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6ac158f6a7171a7fdf5d458b",
+   "date": "2026-12-08",
+   "first_text": "Thanks Rafi, really appreciate it. I'll email the team today.",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b17aad832129f661a4adbf2": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b17aad732129f661a4adbe9",
+   "date": "2026-12-08",
+   "first_text": "Good morning MKV team, Aimo from Liana Technologies. I tried to call earlier.",
+   "origin": "direct",
    "status": "OPEN"
   }
  },
- "updated": "2026-12-07T11:00:32+04:00"
+ "updated": "2026-12-08T11:00:34+04:00"
 }
