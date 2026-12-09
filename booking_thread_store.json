@@ -20077,9 +20077,24 @@
       "customer": "John Alex Githua Mwangi",
       "vehicle": "Porsche Cayman Gt4 Rs",
       "delivery_alerted": false,
+      "pickup_alerted": true,
+      "closed": false,
+      "start_date": "2026-12-09",
+      "delivery_ts": null,
+      "pickup_ts": null,
+      "closed_ts": null,
+      "extension_ts_list": []
+    },
+    "0011429-TARE-Land Rover": {
+      "thread_ts": "1796824844.694219",
+      "end_date": "2027-01-10",
+      "plate": "94545",
+      "customer": "Tarek Raoul Port",
+      "vehicle": "Land Rover Sport",
+      "delivery_alerted": false,
       "pickup_alerted": false,
       "closed": false,
-      "start_date": "2026-12-09"
+      "start_date": "2026-12-11"
     }
   }
 }
