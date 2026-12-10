@@ -20137,9 +20137,13 @@
       "customer": "Abdulla Saeed Hamad Musleh Al Ahbabi",
       "vehicle": "Mercedes-Benz Glb 250",
       "delivery_alerted": false,
-      "pickup_alerted": false,
+      "pickup_alerted": true,
       "closed": false,
-      "start_date": "2026-12-10"
+      "start_date": "2026-12-10",
+      "delivery_ts": null,
+      "pickup_ts": null,
+      "closed_ts": null,
+      "extension_ts_list": []
     }
   }
 }
