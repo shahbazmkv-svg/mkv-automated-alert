@@ -20174,6 +20174,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011435-TARE-Land Rover": {
+      "thread_ts": "1796976038.178419",
+      "end_date": "2027-01-10",
+      "plate": "77540",
+      "customer": "Tarek Raoul Port",
+      "vehicle": "Land Rover Svr",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-11"
     }
   }
 }
