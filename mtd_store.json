@@ -1,89 +1,5 @@
 {
  "convs": {
-  "6adfed82adf11315c077bcda": {
-   "agent": "Reham-MKV",
-   "channel": "Car Rental",
-   "contact": "6adfed81adf11315c077bcc7",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae01c4b5c42c5c608870744": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae01c4b5c42c5c60887073b",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae02b9c5c42c5c60888733e": {
-   "agent": "MKV Luxury",
-   "channel": "Main",
-   "contact": "6ae02b9c5c42c5c608887332",
-   "date": "2026-10-27",
-   "status": "CLOSE"
-  },
-  "6ae04c1955382a887b624273": {
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6ae04c1855382a887b62423c",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae0687755382a887b681c2a": {
-   "agent": "Unassigned",
-   "channel": "Instagram",
-   "contact": "6ad4539da1b3e856b64729ca",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae069b9dc153ef0e362af9b": {
-   "agent": "Tapan-MKV",
-   "channel": "Car Rental",
-   "contact": "6ae069b9dc153ef0e362af92",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae0702708d3bc62dcc1d005": {
-   "agent": "Reham-MKV",
-   "channel": "Car Rental",
-   "contact": "676ff02dd4ecc801a294dbf1",
-   "date": "2026-10-27",
-   "status": "CLOSE"
-  },
-  "6ae0884a08d3bc62dcc77674": {
-   "agent": "Tapan-MKV",
-   "channel": "Main",
-   "contact": "6ae0884a08d3bc62dcc7766b",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae08badafdcd0963fed131a": {
-   "agent": "Ali Azlan",
-   "channel": "Rent to Own",
-   "contact": "6ae08badafdcd0963fed1304",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae0902122a8f19af4f7c6b2": {
-   "agent": "Reham-MKV",
-   "channel": "Main",
-   "contact": "6ae0902122a8f19af4f7c6a9",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae0b54a6a9a9a20b8d575bd": {
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6ae0b54a6a9a9a20b8d575b4",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
-  "6ae0f37108d3bc62dcdd5e41": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae0f37008d3bc62dcdd5e38",
-   "date": "2026-10-27",
-   "status": "OPEN"
-  },
   "6ae1192522a8f19af40666a6": {
    "agent": "Rafithath-MKV",
    "channel": "Main",
@@ -8301,14 +8217,14 @@
   "6b1ac52c070055584b5c79fd": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b1ac52c070055584b5c79f4",
    "date": "2026-12-10",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b1ac89ac94a95eb01acc64f": {
    "ad_id": "120253139441490594",
@@ -8380,16 +8296,16 @@
    "status": "OPEN"
   },
   "6b1b07dec84df81f4d52614a": {
-   "agent": "Rafithath-MKV",
+   "agent": "Reham-MKV",
    "channel": "Main",
    "contact": "6b1b07dec84df81f4d526141",
    "date": "2026-12-11",
    "first_text": "UID:bWYnxp Thank you for reaching MKV Luxury. Please enter your message below:",
    "origin": "website",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b1b322e0ef6517792855447": {
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Main",
    "contact": "6b1b322d0ef651779285543e",
    "date": "2026-12-11",
@@ -8412,14 +8328,14 @@
   "6b1b60fe0ef6517792875a67": {
    "ad_id": "120253071049490594",
    "ad_name": "Bentley Bentayga Mansory - No Deposit",
-   "agent": "Unassigned",
+   "agent": "Reham-MKV",
    "channel": "Car Rental",
    "contact": "6b1b60fe0ef6517792875a5e",
    "date": "2026-12-11",
    "first_text": "Привет! Можно узнать об этом подробнее?",
    "origin": "meta_ad",
    "placement": "Instagram",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b1b654cc84df81f4d55952c": {
    "ad_id": "120254660625420572",
@@ -8462,7 +8378,406 @@
    "first_text": "Hello! Can I get more info on this?",
    "origin": "direct",
    "status": "OPEN"
+  },
+  "6b1ba64dc94a95eb01bed793": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b1ba64dc94a95eb01bed78a",
+   "date": "2026-12-11",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Meta",
+   "status": "OPEN"
+  },
+  "6b1baac70ef6517792929d58": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1baac70ef6517792929d4d",
+   "date": "2026-12-11",
+   "first_text": "Hi! Do you have the Range Rover Velar AED 499 ($136) / Escalade AED 699 ($190), ",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1bb6b632129f661ac48c0a": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b1bb6b632129f661ac48c00",
+   "date": "2026-12-11",
+   "first_text": "Hello\n\nI found your number in 2GIS App.",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1bbcd632129f661ac56b11": {
+   "agent": "Reham-MKV",
+   "channel": "Car Rental",
+   "contact": "6a538a6ca7613e4fcac3c686",
+   "date": "2026-12-11",
+   "first_text": "Ok chrck and let me know",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1bcea232129f661ac81016": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1bcea232129f661ac8100d",
+   "date": "2026-12-11",
+   "first_text": "Asalamualekum 🙋",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1bced4c94a95eb01c59148": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1bced4c94a95eb01c5913f",
+   "date": "2026-12-11",
+   "first_text": "Good afternoon,\n\nMy name is Milano, founder of Luxury Connect.\n\nWe recently cont",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1bd38bc84df81f4d672dee": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b1bd38bc84df81f4d672de5",
+   "date": "2026-12-11",
+   "first_text": "Hello",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1bdf410ef65177929c5d21": {
+   "ad_id": "120253071000000594",
+   "ad_name": "Porsche GT4 RS - Zero Deposit",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b1bdf410ef65177929c5d12",
+   "date": "2026-12-11",
+   "first_text": "Hello I want to ask you about this gt4 does it need deposit?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b1be44d070055584b729260": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "673283e14008ac9e0f5c9871",
+   "date": "2026-12-11",
+   "first_text": "Hi boss",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1be53fc94a95eb01c93729": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "671f9076610381d6283d2159",
+   "date": "2026-12-11",
+   "first_text": "Hello can I get a quote for a few rentals please",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1bea7cc84df81f4d6b4f91": {
+   "agent": "Mifzal-MKV",
+   "channel": "Main",
+   "contact": "6b1bea7cc84df81f4d6b4f88",
+   "date": "2026-12-11",
+   "first_text": "UID:448egg Thank you for reaching MKV Luxury. Please enter your message below:\n\n",
+   "origin": "website",
+   "status": "CLOSE"
+  },
+  "6b1bee8d070055584b740a18": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1bee8d070055584b740a0d",
+   "date": "2026-12-11",
+   "first_text": "I want book car for 28 décembre maybe",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1bf1c8070055584b747f35": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1bf1c8070055584b747f2c",
+   "date": "2026-12-11",
+   "first_text": "UID:nccodq Thank you for reaching MKV Luxury. Please enter your message below:",
+   "origin": "website",
+   "status": "OPEN"
+  },
+  "6b1bf4110ef6517792a05afe": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1bf4110ef6517792a05af1",
+   "date": "2026-12-11",
+   "first_text": "Hi, I'd like to rent a luxury car",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1bf5530ef6517792a098b7": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1bf5520ef6517792a098ae",
+   "date": "2026-12-11",
+   "first_text": "Hey",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1bfaff32129f661aceee95": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b1bfaff32129f661aceee8c",
+   "date": "2026-12-11",
+   "first_text": "Hello",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b1bfb5d32129f661acefd25": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1bfb5d32129f661acefd1c",
+   "date": "2026-12-11",
+   "first_text": "Hello I’m contacting from Maxwax car detailing house",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c05db32129f661ad09d68": {
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b196943ac8dbea785b0910c",
+   "date": "2026-12-11",
+   "first_text": "For a week",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c0c20c94a95eb01ceb80e": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1c0c20c94a95eb01ceb805",
+   "date": "2026-12-11",
+   "first_text": "السلام عليكم أستاذي، يعطيكم العافية. معاك من Nexa Web، حبيت أسألك إذا عندكم تطبي",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1c139bc84df81f4d728ac0": {
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1c139bc84df81f4d728ab7",
+   "date": "2026-12-11",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c16bc070055584b7925d5": {
+   "ad_id": "120253139441470594",
+   "ad_name": "Corvette C8 Convertible - Zero Deposit",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b1c16bc070055584b7925cc",
+   "date": "2026-12-11",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b1c1800c94a95eb01d02771": {
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6a11a871468e3ab2c7ff497f",
+   "date": "2026-12-11",
+   "first_text": "Hi do you have 812 Ferrari?",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1c1de7070055584b79f2b4": {
+   "ad_id": "120254660625400572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1c1de7070055584b79f2ab",
+   "date": "2026-12-11",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b1c1e0cac8dbea785f0bd2b": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1c1e0cac8dbea785f0bd22",
+   "date": "2026-12-11",
+   "first_text": "Hi! We'd like to rent a Ferrari F8 Tributo or F8 Spider for tomorrow, Saturday 1",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b1c203c0ef6517792a81ecb": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1c203c0ef6517792a81ec2",
+   "date": "2026-12-11",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b1c564cc94a95eb01d4cb7d": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1c564cc94a95eb01d4cb74",
+   "date": "2026-12-12",
+   "first_text": "Hi, I need a mid-size SUV for 3 days from this Friday. What's the price with ins",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c5ba6ac8dbea785f508e1": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1c5ba6ac8dbea785f508d8",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b1c608e0ef6517792ae438f": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1c608e0ef6517792ae4386",
+   "date": "2026-12-12",
+   "first_text": "Thank you for checking!\n\nI think there has been a misunderstanding. I will be st",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c69a7c84df81f4d7a1f0b": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b1c69a7c84df81f4d7a1f02",
+   "date": "2026-12-12",
+   "first_text": "Hi, I was checking your Google Business Profile and noticed there are some negat",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c6e7c0ef6517792aee0a5": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1c6e7c0ef6517792aee09c",
+   "date": "2026-12-12",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c788dac8dbea785f5c632": {
+   "agent": "Unassigned",
+   "channel": "Instagram",
+   "contact": "6b1c788dac8dbea785f5c627",
+   "date": "2026-12-12",
+   "first_text": "",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c9794c84df81f4d7b29f3": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b1bea7cc84df81f4d6b4f88",
+   "date": "2026-12-12",
+   "first_text": "Okay i will take it",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1c9d380ef6517792b044c4": {
+   "ad_id": "120253139441470594",
+   "ad_name": "Corvette C8 Convertible - Zero Deposit",
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6b1c9d370ef6517792b044bb",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b1ca11c0ef6517792b0708e": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1ca11c0ef6517792b07085",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Meta",
+   "status": "OPEN"
+  },
+  "6b1cab3e0ef6517792b0febd": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1cab3e0ef6517792b0feb4",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b1cade9ac8dbea785f72032": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b159d2cbea547037a52f629",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b1cc0a5070055584b811c99": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b1cc0a5070055584b811c90",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b1cc26b070055584b81456e": {
+   "ad_id": "120253139441470594",
+   "ad_name": "Corvette C8 Convertible - Zero Deposit",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b1cc26a070055584b814565",
+   "date": "2026-12-12",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b1cc312c94a95eb01d87c31": {
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6a538a6ca7613e4fcac3c686",
+   "date": "2026-12-12",
+   "first_text": "Lease to own",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b1cc7040ef6517792b371d4": {
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6b1ac89ac94a95eb01acc646",
+   "date": "2026-12-12",
+   "first_text": "Urus",
+   "origin": "direct",
+   "status": "OPEN"
   }
  },
- "updated": "2026-12-11T11:00:37+04:00"
+ "updated": "2026-12-12T11:00:40+04:00"
 }
