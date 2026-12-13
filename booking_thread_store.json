@@ -20264,6 +20264,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011441-KRIS-Ford": {
+      "thread_ts": "1797169538.870969",
+      "end_date": "2026-12-15",
+      "plate": "33567",
+      "customer": "Kristina Medvedeva",
+      "vehicle": "Ford Bronco",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-14"
     }
   }
 }
