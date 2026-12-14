@@ -1,7 +1,33 @@
 """
 MKV Daily Ads Snapshot — Google Ads API + Meta Ads API → Slack
 =============================================================
-Version : 6.1  (26 Nov 2026)
+Version : 6.3  (14 Dec 2026)
+v6.3:
+  - New campaign Sales-Search-Competitors gets its own line ("🥊 Competitors") instead of a
+    second "🚗 Rental" line. Rental + Competitors both send chats to the Google number, so their
+    status is judged TOGETHER against Google-number chats (one verdict, no double counting)
+  - Rent to Own judged on its Google conversions (the RTO number gets ~10 non-ad chats a day,
+    so RTO-number chats made RTO look far cheaper than it is). RTO-number chats still shown
+  - Tracking capture = (Rental + Competitors) Google conversions ÷ Google-number chats only
+    (was ÷ Google + RTO numbers → a permanent ❌ / −30). Penalty only below 15% (−30) or 25% (−10)
+  - Real cost per chat (MTD) = Google-number campaigns' spend ÷ Google-number chats; RTO shown
+    per Google lead
+  - Search terms: competitor names are NOT "junk" inside the Competitors campaign; premium
+    supercar models (e.g. Ferrari 12Cilindri, SF90, Revuelto) are always "keep" (Shahbaz 14 Dec:
+    the client can opt for an alternative supercar); "mk rent…" treated as MKV brand; cars4me = competitor
+  - RECENT_CHANGES: 7 Dec and 14 Dec changes (learning banner until 21 Dec)
+  - Footer shows v6.3
+v6.2:
+  - Gallabox timing: the 08:00 report ran before the 11:00 Gallabox job had added
+    yesterday's chats ("0 chats / NEEDS ATTENTION" on normal days). Yesterday is now
+    marked "chats not final" and not judged when the store has no chats after yesterday
+  - Status (Performing / Average / Needs attention) judged on the last 3 COMPLETE days
+    per campaign (spend ÷ Gallabox chats), not on one day
+  - "Blocked" search terms checked per campaign (shared lists attached to that campaign
+    + its campaign-level negatives) with real exact / phrase / broad matching; label is
+    "Now blocked (negative added after these clicks)". Ad-group negatives not checked
+  - RECENT_CHANGES: 28 Nov WhatsApp tracking fix (GTM v40)
+  - Previous version kept in the project as code/history/mkv_ads_api_report_v6.1_2026-12-06.py
 v6.1: plain status per campaign and overall — ✅ Performing / 🟡 Average / 🔴 Needs attention
 v6.0:
   - Google report rewritten in plain English: one-line summary with real Gallabox
@@ -28,7 +54,7 @@ import re
 import json
 import time
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from google.ads.googleads.client import GoogleAdsClient
 from google.ads.googleads.errors import GoogleAdsException
 from slack_sdk import WebClient
@@ -969,12 +995,19 @@ def score_report(g_camp, meta):
 # ══════════════════════════════════════════════════════════════════════════════
 
 # Watch levels — avg cost per click above these is flagged ⚠️
-CPC_WATCH = {"rental": 45.0, "rto": 15.0}
+CPC_WATCH = {"rental": 45.0, "competitor": 15.0, "rto": 15.0}   # v6.3: competitors capped at AED 15
+
+# v6.2: rolling window for the status verdict + Google Ads client handle
+ROLLING_DAYS = 3
+_STATE = {"client": None}
 
 # Account changes that put Smart Bidding into a learning period.
 # Add a line here whenever changes are made in Google Ads (date, short label).
 RECENT_CHANGES = [
     ("2026-11-26", "bidding, WhatsApp tracking, schedules, ad assets"),
+    ("2026-11-28", "WhatsApp tracking fix (GTM v40)"),
+    ("2026-12-07", "RTO bank-loan negatives, RTO business name"),
+    ("2026-12-14", "RTO rental-intent negatives, new Competitors campaign, Weekly/Monthly + Named Models ad groups"),
 ]
 LEARNING_DAYS = 7
 
@@ -983,7 +1016,11 @@ GALLABOX_STORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mtd_s
 # Searches that must NEVER be suggested as negatives (core business terms)
 CORE_TERMS = ["rent", "rental", "hire", "lease", "subscription", "rent to own", "lease to own",
               "luxury car", "supercar", "sports car", "exotic car"]
-OUR_BRANDS = ["mkv", "rent to own cars", "renttoowncars"]
+OUR_BRANDS = ["mkv", "mk rent", "mk rental", "rent to own cars", "renttoowncars"]
+# v6.3 — premium models always kept (even if not in the fleet: the client can take an alternative supercar)
+PREMIUM_KEEP = ["12cilindri", "12 cilindri", "sf90", "revuelto", "temerario", "purosangue", "296 gtb", "f8",
+                "roma", "huracan", "urus", "cullinan", "phantom", "spectre", "ghost", "g63", "g wagon",
+                "bentayga", "gt3", "911 turbo", "artura", "750s", "720s", "dbx", "vantage"]
 # Fleet brands/models — never auto-suggested as junk; sent to "Decide" instead
 FLEET_BRANDS = ["lamborghini", "urus", "huracan", "ferrari", "rolls", "cullinan", "ghost", "mercedes", "g63",
                 "g class", "g-class", "brabus", "maybach", "porsche", "range rover", "bentley", "mclaren",
@@ -994,7 +1031,7 @@ JUNK_CATEGORIES = {
     "competitor": ["ezhire", "maraya", "shift leasing", "u drive", "udrive", "selfdrive", "cars24", "dubizzle",
                    "invygo", "yalla ride", "one click drive", "oneclickdrive", "quick lease", "autostrad",
                    "speedy drive", "drive rent", "hertz", "budget rent", "thrifty", "europcar", "sixt",
-                   "avis", "dollar rent", "ekar", "uber", "careem"],
+                   "avis", "dollar rent", "ekar", "uber", "careem", "cars4me"],
     "bank / loan": ["loan", "bank", "mashreq", "emirates nbd", "enbd", "adcb", "fab ", "dib ", "rakbank",
                     "finance company", "credit card", "installment calculator", "emi"],
     "chauffeur / limo": ["chauffeur", "limo", "driver service", "with driver", "airport transfer", "taxi", "zofeur"],
@@ -1019,11 +1056,24 @@ JUNK_SPEND_14D = 50.0   # a non-category term is suggested only at ≥ AED 50 / 
 
 def _camp_kind(name):
     n = name.lower()
-    return "rto" if ("rent to own" in n or "lease" in n or " rto" in n) else "rental"
+    if "rent to own" in n or "lease" in n or " rto" in n:
+        return "rto"
+    if "competitor" in n:
+        return "competitor"          # v6.3
+    return "rental"
+
+
+def _grp(kind):
+    """v6.3 — which WhatsApp number a campaign feeds: 'google' (Rental + Competitors) or 'rto'."""
+    return "rto" if kind == "rto" else "google"
+
+
+KIND_LABEL = {"rental": ("🚗", "Rental"), "competitor": ("🥊", "Competitors"), "rto": ("🔑", "Rent to Own")}
 
 
 def fetch_campaigns_v6(client):
     """Yesterday per campaign (all enabled campaigns) + daily budgets."""
+    _STATE["client"] = client          # v6.2: reused for the 3-day verdict
     ga = client.get_service("GoogleAdsService")
     q = f"""
         SELECT campaign.name, campaign_budget.amount_micros,
@@ -1059,27 +1109,72 @@ def fetch_budgets_v6(client):
         return {}
 
 
+class NegIndex:
+    """v6.2 — campaign name -> list of (text, match_type) negatives that apply to that campaign."""
+
+    def __init__(self, by_campaign):
+        self.by_campaign = by_campaign
+
+    def __len__(self):
+        return sum(len(v) for v in self.by_campaign.values())
+
+    def for_campaign(self, name):
+        return self.by_campaign.get(name, [])
+
+
+def _words(s):
+    return re.sub(r"[^\w\s؀-ۿ]", " ", s.lower()).split()
+
+
+def neg_matches(term, text, match):
+    """Google negative matching (negatives do NOT match close variants)."""
+    t, n = _words(term), _words(text)
+    if not n:
+        return False
+    m = str(match).upper()
+    if "EXACT" in m:
+        return t == n
+    if "PHRASE" in m:
+        k = len(n)
+        return any(t[i:i + k] == n for i in range(len(t) - k + 1))
+    return all(w in t for w in n)          # BROAD: all words, any order
+
+
 def fetch_negatives_v6(client):
-    """All active negative keywords: shared lists + campaign-level negatives."""
+    """v6.2 — negatives per campaign: attached shared lists + campaign-level negatives, with match type."""
     ga = client.get_service("GoogleAdsService")
-    negs = set()
-    queries = [
-        """SELECT shared_criterion.keyword.text FROM shared_criterion
-           WHERE shared_set.type = 'NEGATIVE_KEYWORDS' AND shared_set.status = 'ENABLED'""",
-        """SELECT campaign_criterion.keyword.text FROM campaign_criterion
-           WHERE campaign_criterion.negative = TRUE AND campaign_criterion.type = 'KEYWORD'
-             AND campaign.status = 'ENABLED'""",
-    ]
-    for q in queries:
+    sets_by_campaign, set_terms, by_campaign = {}, {}, {}
+
+    def run(q):
         try:
-            for r in ga.search(customer_id=CUSTOMER_ID, query=q):
-                kw = r.shared_criterion.keyword.text if "shared_criterion" in q else r.campaign_criterion.keyword.text
-                if kw:
-                    negs.add(kw.lower().strip())
+            return list(ga.search(customer_id=CUSTOMER_ID, query=q))
         except GoogleAdsException as ex:
             print(f"    ⚠️  negatives query failed: {ex.error.code().name}")
-    print(f"    ✅ Negative keywords loaded: {len(negs)}")
-    return negs
+            return []
+
+    for r in run("""SELECT campaign.name, shared_set.id FROM campaign_shared_set
+                    WHERE shared_set.type = 'NEGATIVE_KEYWORDS' AND campaign_shared_set.status = 'ENABLED'
+                      AND campaign.status = 'ENABLED'"""):
+        sets_by_campaign.setdefault(r.campaign.name, set()).add(r.shared_set.id)
+
+    for r in run("""SELECT shared_set.id, shared_criterion.keyword.text, shared_criterion.keyword.match_type
+                    FROM shared_criterion WHERE shared_set.type = 'NEGATIVE_KEYWORDS'
+                      AND shared_set.status = 'ENABLED'"""):
+        set_terms.setdefault(r.shared_set.id, []).append(
+            (r.shared_criterion.keyword.text, r.shared_criterion.keyword.match_type.name))
+
+    for camp, ids in sets_by_campaign.items():
+        for sid in ids:
+            by_campaign.setdefault(camp, []).extend(set_terms.get(sid, []))
+
+    for r in run("""SELECT campaign.name, campaign_criterion.keyword.text, campaign_criterion.keyword.match_type
+                    FROM campaign_criterion WHERE campaign_criterion.negative = TRUE
+                      AND campaign_criterion.type = 'KEYWORD' AND campaign.status = 'ENABLED'"""):
+        by_campaign.setdefault(r.campaign.name, []).append(
+            (r.campaign_criterion.keyword.text, r.campaign_criterion.keyword.match_type.name))
+
+    print("    ✅ Negatives per campaign: " + ", ".join(f"{k[:20]} {len(v)}" for k, v in by_campaign.items()))
+    return NegIndex(by_campaign)
 
 
 def fetch_search_terms_v6(client):
@@ -1113,7 +1208,10 @@ def fetch_search_terms_v6(client):
     return sorted(y.values(), key=lambda x: x["cost"], reverse=True)
 
 
-def _is_blocked(term, negs):
+def _is_blocked(term, negs, campaign=None):
+    """v6.2 — per campaign with match types; old any-list check kept only as a fallback."""
+    if isinstance(negs, NegIndex):
+        return any(neg_matches(term, t, m) for t, m in negs.for_campaign(campaign))
     t = f" {term} "
     for n in negs:
         n2 = n.strip("[]\"+ ").lower()
@@ -1127,18 +1225,21 @@ def classify_terms(terms, negs):
     out = {"relevant": [], "blocked": [], "decide": [], "junk": []}
     for r in terms:
         t = r["term"]
-        if _is_blocked(t, negs):
+        if _is_blocked(t, negs, r["campaign"]):
             out["blocked"].append(r); continue
-        cat = next((c for c, words in JUNK_CATEGORIES.items() if any(w in f" {t} " for w in words)), None)
+        kind = _camp_kind(r["campaign"])
+        cat = next((c for c, words in JUNK_CATEGORIES.items()
+                    if not (c == "competitor" and kind == "competitor")       # v6.3: competitor names are the point there
+                    and any(w in f" {t} " for w in words)), None)
         if cat:
             r["why"] = cat; out["junk"].append(r); continue
-        if _camp_kind(r["campaign"]) == "rental" and any(p in t for p in RENTAL_ONLY_JUNK_PLACES):
+        if kind != "rto" and any(p in t for p in RENTAL_ONLY_JUNK_PLACES):
             r["why"] = "Abu Dhabi — excluded on Rental"; out["junk"].append(r); continue
         place = next((p.strip() for p in DECIDE_PLACES if p in f" {t} "), None)
         if place:
             r["why"] = f"do we deliver to {place.upper() if len(place) <= 3 else place.title()}?"
             out["decide"].append(r); continue
-        core = any(w in t for w in CORE_TERMS + OUR_BRANDS)
+        core = any(w in t for w in CORE_TERMS + OUR_BRANDS + PREMIUM_KEEP) or kind == "competitor"
         if core:
             out["relevant"].append(r); continue                       # core terms are never suggested as negatives
         if r["cost14"] >= JUNK_SPEND_14D and r["conv14"] == 0:
@@ -1154,10 +1255,23 @@ def classify_terms(terms, negs):
     return out
 
 
+def _parse_dt(s):
+    s = (s or "").strip().replace("Z", "+00:00")
+    for fmt in ("%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S",
+                "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s, fmt)
+        except ValueError:
+            continue
+    return None
+
+
 def load_gallabox_counts():
     """Real WhatsApp chats from the Gallabox store (written daily by mkv_gallabox_snapshot.py).
-    Google = Main no. (+971 56 279 4545) + any 'UID' website chat; RTO = Rent to Own no."""
-    res = {"y_google": 0, "y_rto": 0, "m_google": 0, "m_rto": 0, "ok": False, "updated": ""}
+    Google = Main no. (+971 56 279 4545) + any 'UID' website chat; RTO = Rent to Own no.
+    v6.2: also per-day counts (by_day) and y_final = are yesterday's chats complete?"""
+    res = {"y_google": 0, "y_rto": 0, "m_google": 0, "m_rto": 0, "ok": False, "updated": "",
+           "by_day": {}, "y_final": False}
     try:
         with open(GALLABOX_STORE, encoding="utf-8") as f:
             store = json.load(f)
@@ -1165,22 +1279,32 @@ def load_gallabox_counts():
         print(f"  ⚠️  Gallabox store not readable: {e}")
         return res
     month = DATE_RANGE[:7]
+    latest = ""
     for v in store.get("convs", {}).values():
         d = v.get("date", "")
-        if not d.startswith(month) or d > DATE_RANGE:
-            continue
+        latest = max(latest, d)
         if v.get("origin") == "website" or v.get("channel") == "Main":
             k = "google"
         elif v.get("channel") == "Rent to Own":
             k = "rto"
         else:
             continue
+        day = res["by_day"].setdefault(d, {"google": 0, "rto": 0})
+        day[k] += 1
+        if not d.startswith(month) or d > DATE_RANGE:
+            continue
         res["m_" + k] += 1
         if d == DATE_RANGE:
             res["y_" + k] += 1
     res["ok"] = True
     res["updated"] = store.get("updated", "")
-    print(f"    ✅ Gallabox: yesterday Google {res['y_google']} / RTO {res['y_rto']} | MTD {res['m_google']} / {res['m_rto']}")
+    next_day = datetime.strptime(DATE_RANGE, "%Y-%m-%d") + timedelta(days=1)
+    upd = _parse_dt(res["updated"])
+    if upd is not None and upd.tzinfo is not None:
+        upd = upd.astimezone(timezone(timedelta(hours=4))).replace(tzinfo=None)   # Dubai time
+    res["y_final"] = latest > DATE_RANGE or (upd is not None and upd >= next_day)
+    print(f"    ✅ Gallabox: yesterday Google {res['y_google']} / RTO {res['y_rto']} | MTD {res['m_google']} / {res['m_rto']}"
+          f" | yesterday {'final' if res['y_final'] else 'NOT final'} (latest chat {latest or '—'})")
     return res
 
 
@@ -1198,23 +1322,28 @@ def learning_banner():
     return False, ""
 
 
-def health_v6(camps, gb, mtd_cost, mtd_conv, terms_cls, pace_gap, learning):
-    """Start at 100 and subtract explained penalties."""
+def health_v6(camps, gb, mtd_cost, mtd_conv, terms_cls, pace_gap, learning, g_cost=None, g_conv=None):
+    """Start at 100 and subtract explained penalties.
+    v6.3: capture and cost per chat use the Google-number campaigns (Rental + Competitors) vs Google-number chats."""
     pen = []
-    g_chats = gb["m_google"] + gb["m_rto"]
-    capture = (mtd_conv / g_chats * 100) if (gb["ok"] and g_chats) else None
+    g_chats = gb["m_google"]
+    if g_cost is None:
+        g_cost = mtd_cost
+    if g_conv is None:
+        g_conv = mtd_conv
+    capture = (g_conv / g_chats * 100) if (gb["ok"] and g_chats) else None
     if capture is not None:
-        if capture < 40:   pen.append(("🔴", "tracking", 30))
-        elif capture < 60: pen.append(("🟠", "tracking", 15))
+        if capture < 15:   pen.append(("🔴", "tracking", 30))
+        elif capture < 25: pen.append(("🟠", "tracking", 10))
     for c in camps:
         if c["clicks"] and c["cpc"] > CPC_WATCH[c["kind"]]:
-            pen.append(("🟠", f"{'Rental' if c['kind']=='rental' else 'RTO'} click cost", 20 if c["kind"] == "rental" else 10))
+            pen.append(("🟠", f"{KIND_LABEL[c['kind']][1]} click cost", 20 if c["kind"] == "rental" else 10))
     y_cost = sum(c["cost"] for c in camps) or 0
     junk_cost = sum(r["cost"] for r in terms_cls["junk"])
     if y_cost and junk_cost / y_cost > 0.10:
         pen.append(("🟠", "junk searches", 15))
     if gb["ok"] and g_chats:
-        cpl = mtd_cost / g_chats
+        cpl = g_cost / g_chats
         if cpl > 120:  pen.append(("🔴", "cost per real chat", 20))
         elif cpl > 80: pen.append(("🟠", "cost per real chat", 10))
     if pace_gap is not None and abs(pace_gap) > 15:
@@ -1229,33 +1358,36 @@ def health_v6(camps, gb, mtd_cost, mtd_conv, terms_cls, pace_gap, learning):
 # ── Plain status: ✅ PERFORMING / 🟡 AVERAGE / 🔴 NEEDS ATTENTION ──────────────
 # Judged on cost per REAL WhatsApp chat (Gallabox) — the business target — plus click cost.
 #   (good up to, average up to) — above the second number = needs attention
-COST_PER_CHAT = {"rental": (40.0, 70.0), "rto": (150.0, 250.0)}
+COST_PER_CHAT = {"rental": (40.0, 70.0), "competitor": (40.0, 70.0), "rto": (150.0, 250.0)}   # v6.3: RTO = per Google lead
 META_COST_PER_CHAT = {"mkv": (30.0, 50.0), "rto": (60.0, 100.0)}
 STATUS = {0: "✅ PERFORMING", 1: "🟡 AVERAGE", 2: "🔴 NEEDS ATTENTION"}
 
 
-def judge(kind, cost, chats, cpc=0.0, clicks=0, bands=None):
-    """→ (level 0/1/2 or None if not running, short reason)."""
+def judge(kind, cost, chats, cpc=0.0, clicks=0, bands=None, unit=None):
+    """→ (level 0/1/2 or None if not running, short reason).
+    v6.3: unit 'lead' for Rent to Own (judged on Google leads), 'chat' elsewhere."""
     if cost <= 0:
         return None, "not running"
+    if unit is None:
+        unit = "lead" if (kind == "rto" and bands is None) else "chat"
     good, ok = (bands or COST_PER_CHAT)[kind]
     reasons, level = [], 0
     if chats == 0:
         if cost >= good:
-            return 2, f"AED {cost:,.0f} spent, 0 chats"
-        return 1, f"AED {cost:,.0f} spent, no chat yet"
+            return 2, f"AED {cost:,.0f} spent, 0 {unit}s"
+        return 1, f"AED {cost:,.0f} spent, no {unit} yet"
     per = cost / chats
     if per > ok:
-        level = 2; reasons.append(f"AED {per:,.0f}/chat (target ≤ {good:,.0f})")
+        level = 2; reasons.append(f"AED {per:,.0f}/{unit} (target ≤ {good:,.0f})")
     elif per > good:
-        level = 1; reasons.append(f"AED {per:,.0f}/chat (target ≤ {good:,.0f})")
+        level = 1; reasons.append(f"AED {per:,.0f}/{unit} (target ≤ {good:,.0f})")
     else:
-        reasons.append(f"AED {per:,.0f}/chat")
+        reasons.append(f"AED {per:,.0f}/{unit}")
     if clicks and kind in CPC_WATCH and cpc > CPC_WATCH[kind]:
         level = max(level, 1); reasons.append(f"clicks expensive AED {cpc:,.0f} (watch {CPC_WATCH[kind]:,.0f})")
     return level, " · ".join(reasons)
 
-def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
+def _build_google_report_v61(camps, budgets, mtd, mtd_split, terms, negs, gb):
     mode_tag = "🧪 TEST" if TEST_MODE else "🚀 LIVE"
     day_label = datetime.strptime(DATE_RANGE, "%Y-%m-%d").strftime("%a %d %b %Y")
     learning, banner = learning_banner()
@@ -1263,36 +1395,58 @@ def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
 
     y_cost = sum(c["cost"] for c in camps)
     y_g_chats = gb["y_google"] + gb["y_rto"]
-    rental = [c for c in camps if c["kind"] == "rental"]
+    gcamps = [c for c in camps if _grp(c["kind"]) == "google"]          # v6.3: Rental + Competitors
     rto = [c for c in camps if c["kind"] == "rto"]
+    g_cost_y = sum(c["cost"] for c in gcamps)
+    rto_cost_y = sum(c["cost"] for c in rto)
+    rto_conv_y = sum(c["conv"] for c in rto)
 
-    # ── 1. One line
+    # ── 1. One line (v6.3: Google-number spend vs Google-number chats; RTO per Google lead)
     if gb["ok"]:
-        per = f"~AED {y_cost / y_g_chats:,.0f} per real chat" if y_g_chats else "no real chats yet"
-        line = (f"📌 *In one line:* AED {y_cost:,.0f} spent → *{y_g_chats} WhatsApp chats* in Gallabox "
-                f"({gb['y_google']} Rental no. · {gb['y_rto']} RTO no.) → {per}.")
+        per = (f"~AED {g_cost_y / gb['y_google']:,.0f} per real chat" if gb["y_google"]
+               else "no real chats yet")
+        line = (f"📌 *In one line:* AED {g_cost_y:,.0f} (Rental + Competitors) → *{gb['y_google']} WhatsApp chats* "
+                f"on the Google number → {per}.")
+        if rto_cost_y:
+            line += (f" Rent to Own AED {rto_cost_y:,.0f} → {rto_conv_y:g} Google leads"
+                     + (f" (~AED {rto_cost_y / rto_conv_y:,.0f} each)" if rto_conv_y else "") + ".")
     else:
         line = f"📌 *In one line:* AED {y_cost:,.0f} spent · Gallabox data unavailable today."
-    alerts = [f"{'Rental' if c['kind']=='rental' else 'Rent to Own'} clicks were expensive (AED {c['cpc']:,.0f} each) ⚠️"
+    alerts = [f"{KIND_LABEL[c['kind']][1]} clicks were expensive (AED {c['cpc']:,.0f} each) ⚠️"
               for c in camps if c["clicks"] and c["cpc"] > CPC_WATCH[c["kind"]]]
     if alerts:
         line += " " + " ".join(alerts)
 
-    # ── 2. Yesterday by campaign
+    # ── 2. Yesterday by campaign (v6.3: own line per campaign; one verdict for the Google number)
+    order = {"rental": 0, "competitor": 1, "rto": 2}
     rows, levels, why = [], [], []
-    for c in sorted(camps, key=lambda x: x["kind"]):
-        icon, label = ("🚗", "Rental") if c["kind"] == "rental" else ("🔑", "Rent to Own")
+    for c in sorted(camps, key=lambda x: order.get(x["kind"], 9)):
+        icon, label = KIND_LABEL[c["kind"]]
         watch = CPC_WATCH[c["kind"]]
         flag = (f"⚠️ (watch level AED {watch:,.0f})" if c["cpc"] > watch else "✅") if c["clicks"] else ""
-        gal = gb["y_google"] if c["kind"] == "rental" else gb["y_rto"]
-        lvl, reason = judge(c["kind"], c["cost"], gal, c["cpc"], c["clicks"]) if gb["ok"] else (None, "")
-        status = f"  →  *{STATUS[lvl]}*" if lvl is not None else ""
+        extra = ""
+        if c["kind"] == "rto":
+            lvl, reason = judge("rto", c["cost"], c["conv"], c["cpc"], c["clicks"]) if c["cost"] else (None, "")
+            if lvl is not None:
+                levels.append(lvl)
+                if lvl > 0:
+                    why.append(f"Rent to Own: {reason}")
+                extra = f"  →  *{STATUS[lvl]}*"
+            chats_txt = f" | RTO-no. chats {gb['y_rto'] if gb['ok'] else '–'} (incl. non-ad)"
+        else:
+            chats_txt = ""
+        rows.append(f"{icon} *{label}*{extra}\n      AED {c['cost']:,.0f} | {c['clicks']} clicks | "
+                    f"AED {c['cpc']:,.1f}/click {flag} | Google leads {c['conv']:g}{chats_txt}")
+    if gcamps and gb["ok"]:
+        g_clicks = sum(c["clicks"] for c in gcamps)
+        lvl, reason = judge("rental", g_cost_y, gb["y_google"],
+                            (g_cost_y / g_clicks if g_clicks else 0), g_clicks)
         if lvl is not None:
             levels.append(lvl)
             if lvl > 0:
-                why.append(f"{label}: {reason}")
-        rows.append(f"{icon} *{label}*{status}\n      AED {c['cost']:,.0f} | {c['clicks']} clicks | "
-                    f"AED {c['cpc']:,.1f}/click {flag} | Google leads {c['conv']:g} | Gallabox chats {gal if gb['ok'] else '–'}")
+                why.append(f"Rental + Competitors: {reason}")
+            rows.insert(0, f"📞 *Google number (Rental + Competitors)*  →  *{STATUS[lvl]}*\n"
+                           f"      AED {g_cost_y:,.0f} → {gb['y_google']} Gallabox chats · {reason}")
     if not rto:
         rows.append("🔑 *Rent to Own*  no spend yesterday" + (" (runs Mon–Thu)" if datetime.strptime(DATE_RANGE, "%Y-%m-%d").weekday() >= 4 else ""))
     camp_text = "\n".join(rows) or "_No campaign data_"
@@ -1306,13 +1460,16 @@ def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
     monthly_budget = sum(budgets.values()) * 30.4 if budgets else 0
     pace_gap = None
     m_chats = gb["m_google"] + gb["m_rto"]
+    ms_r, ms_t = (mtd_split or {}).get("rental", {}), (mtd_split or {}).get("rto", {})
+    g_cost_m, g_conv_m = ms_r.get("cost", mtd_cost), ms_r.get("conversions", mtd_conv)   # Rental + Competitors
     mtd_lines = [f"Spend AED {mtd_cost:,.0f} · Google-tracked leads {mtd_conv:g}"
-                 + (f" · Gallabox chats {m_chats} (Google no. {gb['m_google']} + RTO {gb['m_rto']})" if gb["ok"] else "")]
-    score, dot, detail, capture = health_v6(camps, gb, mtd_cost, mtd_conv, cls, None, learning)
-    if gb["ok"] and m_chats:
-        cap_icon = "✅" if capture >= 60 else ("⚠️" if capture >= 40 else "❌")
-        cap_note = " (tracking fix 26 Nov — expect 60%+)" if capture < 60 and learning else ""
-        mtd_lines.append(f"Real cost per chat ≈ AED {mtd_cost / m_chats:,.0f} · Tracking capture {capture:.0f}% {cap_icon}{cap_note}")
+                 + (f" · Gallabox chats: Google no. {gb['m_google']} · RTO no. {gb['m_rto']}" if gb["ok"] else "")]
+    score, dot, detail, capture = health_v6(camps, gb, mtd_cost, mtd_conv, cls, None, learning, g_cost_m, g_conv_m)
+    if gb["ok"] and gb["m_google"]:
+        cap_icon = "✅" if capture >= 25 else ("⚠️" if capture >= 15 else "❌")
+        mtd_lines.append(f"Google number: real cost per chat ≈ AED {g_cost_m / gb['m_google']:,.0f} · "
+                         f"tracking capture {capture:.0f}% {cap_icon} _(Google conv ÷ Google-number chats; the number "
+                         f"also gets non-ad chats, so ~25–40% is normal)_")
     if monthly_budget:
         spent_pct = mtd_cost / monthly_budget * 100
         pace_gap = spent_pct - month_gone
@@ -1320,15 +1477,14 @@ def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
         mtd_lines.append(f"Budget pace: {spent_pct:.0f}% of month budget spent with {month_gone:.0f}% of month gone {p_icon}")
     mtd_levels = []
     if mtd_split:
-        r, t = mtd_split.get("rental", {}), mtd_split.get("rto", {})
-        for icon, label, kind, d, chats in (("🚗", "Rental", "rental", r, gb["m_google"]),
-                                            ("🔑", "Rent to Own", "rto", t, gb["m_rto"])):
-            lvl, reason = judge(kind, d.get("cost", 0), chats) if gb["ok"] else (None, "")
+        for icon, label, kind, d, denom, unit in (("📞", "Rental + Competitors", "rental", ms_r, gb["m_google"], "chats"),
+                                                  ("🔑", "Rent to Own", "rto", ms_t, ms_t.get("conversions", 0), "Google leads")):
+            lvl, reason = judge(kind, d.get("cost", 0), denom) if gb["ok"] else (None, "")
             if lvl is not None:
                 mtd_levels.append(lvl)
             st = f" → *{STATUS[lvl]}* — {reason}" if lvl is not None else ""
-            mtd_lines.append(f"{icon} {label}: AED {d.get('cost',0):,.0f} · {chats if gb['ok'] else '–'} chats{st}")
-    score, dot, detail, capture = health_v6(camps, gb, mtd_cost, mtd_conv, cls, pace_gap, learning)
+            mtd_lines.append(f"{icon} {label}: AED {d.get('cost',0):,.0f} · {denom if gb['ok'] else '–'} {unit}{st}")
+    score, dot, detail, capture = health_v6(camps, gb, mtd_cost, mtd_conv, cls, pace_gap, learning, g_cost_m, g_conv_m)
     mtd_text = "\n".join(mtd_lines)
 
     # ── 4. Searches that cost money
@@ -1337,7 +1493,7 @@ def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
         for r in lst[:n]:
             s = r["term"][:40]
             if extra:
-                s += f" ({'Rental' if _camp_kind(r['campaign'])=='rental' else 'RTO'}, AED {r['cost']:,.0f})"
+                s += f" ({KIND_LABEL[_camp_kind(r['campaign'])][1]}, AED {r['cost']:,.0f})"
             out.append(s)
         more = f" +{len(lst)-n} more" if len(lst) > n else ""
         return " · ".join(out) + more
@@ -1355,13 +1511,13 @@ def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
                     + (datetime.strptime(max(RECENT_CHANGES)[0], "%Y-%m-%d") + timedelta(days=LEARNING_DAYS)).strftime("%d %b") + ")")
     for c in camps:
         if c["clicks"] and c["cpc"] > CPC_WATCH[c["kind"]] and not learning:
-            todo.append(f"{'Rental' if c['kind']=='rental' else 'RTO'} CPC AED {c['cpc']:,.0f} > AED {CPC_WATCH[c['kind']]:,.0f} — if 3 days running, add a max-CPC cap")
+            todo.append(f"{KIND_LABEL[c['kind']][1]} CPC AED {c['cpc']:,.0f} > AED {CPC_WATCH[c['kind']]:,.0f} — if 3 days running, add a max-CPC cap")
     if cls["junk"]:
         todo.append("Block: " + ", ".join(r["term"][:30] for r in cls["junk"][:5]) + " (add to MKV - Account negatives)")
     for r in cls["decide"][:3]:
         todo.append(f"Answer: {r['term'][:35]} — {r['why']}")
-    if gb["ok"] and y_cost > 100 and y_g_chats == 0:
-        todo.append("0 Gallabox chats on AED %d spend — check ads are serving and WhatsApp links work" % y_cost)
+    if gb["ok"] and g_cost_y > 100 and gb["y_google"] == 0:
+        todo.append("0 Gallabox chats on AED %d spend — check ads are serving and WhatsApp links work" % g_cost_y)
     if not todo:
         todo.append("Nothing — all on track ✅")
     todo_text = "\n".join(f"{i}. {t}" for i, t in enumerate(todo, 1))
@@ -1388,7 +1544,106 @@ def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
     if banner:
         blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": banner}]})
     blocks.append({"type": "context", "elements": [{"type": "mrkdwn",
-                   "text": f"🏁 *Health {score}/100* {dot} — {detail}   |   v6.1 • {mode_tag}"}]})
+                   "text": f"🏁 *Health {score}/100* {dot} — {detail}   |   v6.3 • {mode_tag}"}]})
+    return blocks
+
+
+# ── v6.2: rolling 3-day verdict + "chats not final" handling ──────────────────
+
+def _window(gb):
+    """Last ROLLING_DAYS complete days (ends yesterday if final, else the day before)."""
+    end = datetime.strptime(DATE_RANGE, "%Y-%m-%d")
+    if not gb.get("y_final"):
+        end -= timedelta(days=1)
+    start = end - timedelta(days=ROLLING_DAYS - 1)
+    return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")
+
+
+def _spend_by_kind(start, end):
+    client = _STATE["client"]
+    if client is None:
+        return None
+    out = {"rental": {"cost": 0.0, "clicks": 0, "conv": 0.0}, "rto": {"cost": 0.0, "clicks": 0, "conv": 0.0}}
+    ga = client.get_service("GoogleAdsService")
+    q = f"""SELECT campaign.name, metrics.cost_micros, metrics.clicks, metrics.conversions FROM campaign
+            WHERE segments.date BETWEEN '{start}' AND '{end}' AND campaign.status = 'ENABLED'"""
+    try:
+        for r in ga.search(customer_id=CUSTOMER_ID, query=q):
+            k = "rto" if _camp_kind(r.campaign.name) == "rto" else "rental"     # v6.3: competitors → Google number
+            out[k]["cost"] += r.metrics.cost_micros / 1_000_000
+            out[k]["clicks"] += int(r.metrics.clicks)
+            out[k]["conv"] += r.metrics.conversions
+    except GoogleAdsException as ex:
+        print(f"    ⚠️  rolling spend failed: {ex.error.code().name}")
+        return None
+    return out
+
+
+def rolling_verdict(gb):
+    start, end = _window(gb)
+    spend = _spend_by_kind(start, end)
+    if spend is None or not gb.get("ok"):
+        return None
+    days = [(datetime.strptime(start, "%Y-%m-%d") + timedelta(days=i)).strftime("%Y-%m-%d")
+            for i in range(ROLLING_DAYS)]
+    res = {}
+    for kind, key in (("rental", "google"), ("rto", "rto")):
+        s = spend[kind]
+        chats = (sum(gb.get("by_day", {}).get(d, {}).get(key, 0) for d in days) if kind == "rental"
+                 else round(s["conv"], 1))                                   # v6.3: RTO per Google lead
+        cpc = s["cost"] / s["clicks"] if s["clicks"] else 0
+        lvl, reason = judge(kind, s["cost"], chats, cpc, s["clicks"])
+        res[kind] = {"level": lvl, "reason": reason, "cost": s["cost"], "chats": chats}
+    label = (f"{datetime.strptime(start, '%Y-%m-%d').strftime('%d %b')}–"
+             f"{datetime.strptime(end, '%Y-%m-%d').strftime('%d %b')}")
+    return label, res
+
+
+def build_google_report_v6(camps, budgets, mtd, mtd_split, terms, negs, gb):
+    """v6.3 (built on v6.2) — builds the v6.1 report, then: 3-day verdict, 'chats not final' handling, honest 'blocked' label."""
+    blocks = _build_google_report_v61(camps, budgets, mtd, mtd_split, terms, negs, gb)
+    final = gb.get("y_final", True)
+    rv = rolling_verdict(gb)
+
+    def text_of(i):
+        b = blocks[i] if i < len(blocks) else {}
+        return b["text"]["text"] if "text" in b and isinstance(b["text"], dict) else ""
+
+    if rv:
+        label, res = rv
+        names = {"rental": "Rental + Competitors", "rto": "Rent to Own"}
+        levels = [v["level"] for v in res.values() if v["level"] is not None]
+        v = (f"*How ads are doing ({ROLLING_DAYS} days, {label}): "
+             + (STATUS[max(levels)] if levels else "⚪ NO DATA") + "*")
+        for k, d in res.items():
+            if d["level"] is None:
+                v += f"\n• {names[k]}: not running"
+            else:
+                unit = "real chats" if k == "rental" else "Google leads"
+                v += (f"\n• {names[k]}: {STATUS[d['level']]} — AED {d['cost']:,.0f} → "
+                      f"{d['chats']:g} {unit} · {d['reason']}")
+        if not final:
+            v += "\n_Yesterday's Gallabox chats are not final yet (updated at 11:00), so yesterday is shown but not judged._"
+        old = text_of(1)
+        keep = "\n".join(l for l in old.split("\n") if l.startswith("_Month so far") or l.startswith("_Scale"))
+        blocks[1]["text"]["text"] = v + ("\n" + keep if keep else "")
+
+    for i in range(len(blocks)):
+        t = text_of(i)
+        if not t:
+            continue
+        if not final:
+            if "Yesterday by campaign" in t:
+                t = re.sub(r"  →  \*[^*]+\*", "  →  ⏳ chats not final", t)
+                t = re.sub(r"\d+ Gallabox chats · [^\n]*", "Gallabox chats not final yet", t)
+                t = re.sub(r"RTO-no\. chats \d+", "RTO-no. chats (not final)", t)
+            if "In one line" in t:
+                t = re.sub(r"→ \*\d+ WhatsApp chats\* on the Google number[^.]*\.",
+                           "→ Gallabox chats for yesterday not final yet (updated 11:00).", t)
+            if "What to do today" in t:
+                t = "\n".join(l for l in t.split("\n") if "0 Gallabox chats on AED" not in l)
+        t = t.replace("⛔ *Already blocked:*", "⛔ *Now blocked (negative added after these clicks):*")
+        blocks[i]["text"]["text"] = t
     return blocks
 
 
@@ -1673,7 +1928,7 @@ def build_meta_report(meta, meta_mtd, meta_rto, meta_rto_mtd, meta_placement, me
         {"type": "section", "text": {"type": "mrkdwn", "text": f"*📺 Placement Breakdown*\n{placement_text}"}},
         {"type": "divider"},
         {"type": "section", "text": {"type": "mrkdwn", "text": f"*📅 MTD Summary*\n{mtd_text}"}},
-        {"type": "context", "elements": [{"type": "mrkdwn", "text": f"_MKV Meta Ads • v6.1 • {mode_tag}_"}]},
+        {"type": "context", "elements": [{"type": "mrkdwn", "text": f"_MKV Meta Ads • v6.3 • {mode_tag}_"}]},
     ]
 
 
@@ -1688,7 +1943,7 @@ def post_slack(blocks, fallback="MKV Ads Report"):
 
 def main():
     print("=" * 60)
-    print("  MKV Daily Ads Snapshot v6.1")
+    print("  MKV Daily Ads Snapshot v6.3")
     print(f"  {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | Report date: {REPORT_DATE}")
     print(f"  Mode: {'🧪 TEST' if TEST_MODE else '🚀 LIVE'}  |  Channel: {SLACK_CHANNEL}")
     print("=" * 60)
