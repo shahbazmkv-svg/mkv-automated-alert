@@ -19717,7 +19717,7 @@
       "customer": "Matias Cardozo",
       "vehicle": "Lamborghini Urus S",
       "delivery_alerted": false,
-      "pickup_alerted": false,
+      "pickup_alerted": true,
       "closed": true,
       "start_date": "2026-12-03",
       "delivery_ts": null,
