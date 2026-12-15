@@ -20288,12 +20288,23 @@
       "vehicle": "Mclaren Spider Artura",
       "delivery_alerted": false,
       "pickup_alerted": true,
-      "closed": false,
+      "closed": true,
       "start_date": "2026-12-14",
       "delivery_ts": null,
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011446-MAXI-Lamborghini": {
+      "thread_ts": "1797319835.573559",
+      "end_date": "2026-12-25",
+      "plate": "8756",
+      "customer": "Maxime Arnaud Cabaz",
+      "vehicle": "Lamborghini 2023",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-24"
     }
   }
 }
