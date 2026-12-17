@@ -20399,6 +20399,17 @@
       "pickup_ts": null,
       "closed_ts": null,
       "extension_ts_list": []
+    },
+    "0011454-MUHA-Lamborghini": {
+      "thread_ts": "1797525930.149679",
+      "end_date": "2026-12-27",
+      "plate": "4863",
+      "customer": "Muhammad Umar Farooq Yousaf Ali",
+      "vehicle": "Lamborghini Urus My20",
+      "delivery_alerted": false,
+      "pickup_alerted": false,
+      "closed": false,
+      "start_date": "2026-12-17"
     }
   }
 }
