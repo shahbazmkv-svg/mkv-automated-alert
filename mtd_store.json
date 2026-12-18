@@ -1,134 +1,5 @@
 {
  "convs": {
-  "6ae7ac6a2d181b6776ae34fc": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae7ac6a2d181b6776ae34f3",
-   "date": "2026-11-02",
-   "first_text": "UID:n3HhJ8 Thank you for reaching MKV Luxury. Please enter your message below: h",
-   "origin": "website",
-   "status": "OPEN"
-  },
-  "6ae7c3e29e0719909afbb16f": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae7c3e29e0719909afbb166",
-   "date": "2026-11-02",
-   "first_text": "Hi",
-   "origin": "direct",
-   "status": "OPEN"
-  },
-  "6ae7c6ff9e0719909afbc1a0": {
-   "ad_id": "120239181295470594",
-   "ad_name": "Book Now",
-   "agent": "Unassigned",
-   "channel": "Car Rental",
-   "contact": "6ae7c6ff9e0719909afbc197",
-   "date": "2026-11-02",
-   "first_text": "Can you share more details on this offer?",
-   "origin": "meta_ad",
-   "placement": "Instagram",
-   "status": "OPEN"
-  },
-  "6ae7c8489e0719909afbc866": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae7c8489e0719909afbc85c",
-   "date": "2026-11-02",
-   "first_text": "UID:d86GnP Thank you for reaching MKV Luxury. Please enter your message below:",
-   "origin": "website",
-   "status": "CLOSE"
-  },
-  "6ae82b610d6e6cf83beb2da1": {
-   "agent": "Reham-MKV",
-   "channel": "Main",
-   "contact": "6ae82b610d6e6cf83beb2d98",
-   "date": "2026-11-02",
-   "first_text": "Hello",
-   "origin": "direct",
-   "status": "OPEN"
-  },
-  "6ae8348f9e0719909a07c8ab": {
-   "agent": "Tapan-MKV",
-   "channel": "Main",
-   "contact": "6ae8348f9e0719909a07c8a2",
-   "date": "2026-11-02",
-   "first_text": "Hi MKV Luxury Car Rental team 👋\n\nThis is Last Stop Car Repairing Garage in Dubai",
-   "origin": "direct",
-   "status": "CLOSE"
-  },
-  "6ae839ba0d6e6cf83bee6318": {
-   "agent": "Unassigned",
-   "channel": "Main",
-   "contact": "69d9d198a176e37fc9e86b73",
-   "date": "2026-11-02",
-   "first_text": "",
-   "origin": "direct",
-   "status": "OPEN"
-  },
-  "6ae8670d9e0719909a129b54": {
-   "agent": "Tapan-MKV",
-   "channel": "Main",
-   "contact": "6ae8670d9e0719909a129b4b",
-   "date": "2026-11-02",
-   "first_text": "✨ Great News for You! ✨\nI can remove negative Google Map reviews quickly and saf",
-   "origin": "direct",
-   "status": "CLOSE"
-  },
-  "6ae89a219e0719909a1d50dc": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae89a219e0719909a1d50ce",
-   "date": "2026-11-02",
-   "first_text": "Hello",
-   "origin": "direct",
-   "status": "OPEN"
-  },
-  "6ae89bb92d181b6776c6f9e5": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae89bb92d181b6776c6f9dc",
-   "date": "2026-11-02",
-   "first_text": "Hi there, looking for a G waggon or Range Rover from the 6th of November a.m to ",
-   "origin": "direct",
-   "status": "OPEN"
-  },
-  "6ae8a6b5526f83ff2237e938": {
-   "agent": "Rafithath-MKV",
-   "channel": "Car Rental",
-   "contact": "66ed8e773ee1a3a0e3219b36",
-   "date": "2026-11-02",
-   "first_text": "Hi bro how are you",
-   "origin": "direct",
-   "status": "OPEN"
-  },
-  "6ae8bb399e0719909a23b8f0": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae8bb399e0719909a23b8e7",
-   "date": "2026-11-02",
-   "first_text": "Range rover  Autobiography new \nRent  date from \n5th of November \nMy Location \nM",
-   "origin": "direct",
-   "status": "CLOSE"
-  },
-  "6ae8bc13437fa7f205c07688": {
-   "agent": "Rafithath-MKV",
-   "channel": "Main",
-   "contact": "6ae8bb399e0719909a23b8e7",
-   "date": "2026-11-02",
-   "first_text": "",
-   "origin": "outbound",
-   "status": "CLOSE"
-  },
-  "6ae8bc53884dff7c5c1edb97": {
-   "agent": "Unassigned",
-   "channel": "Main",
-   "contact": "6ae8bb399e0719909a23b8e7",
-   "date": "2026-11-02",
-   "first_text": "Everything i will share. \nNeed best price \nFirst send me pictures",
-   "origin": "direct",
-   "status": "OPEN"
-  },
   "6ae8f6680d6e6cf83b0fbf82": {
    "agent": "Rafithath-MKV",
    "channel": "Car Rental",
@@ -7389,7 +7260,7 @@
   "6b19a04dc94a95eb018dd12d": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "Tapan-MKV",
    "channel": "Rent to Own",
    "contact": "6b19a04dc94a95eb018dd124",
    "date": "2026-12-09",
@@ -8959,13 +8830,13 @@
    "status": "CLOSE"
   },
   "6b1fb76b0ef6517792ffa1f3": {
-   "agent": "Unassigned",
+   "agent": "Tapan-MKV",
    "channel": "Rent to Own",
    "contact": "6b1fb76b0ef6517792ffa1e1",
    "date": "2026-12-14",
    "first_text": "Hello! Can I get more info on this?",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b1fb85532129f661a1c3ba3": {
    "agent": "Reham-MKV",
@@ -9868,7 +9739,7 @@
    "date": "2026-12-16",
    "first_text": "UID:gUgepj Thank you for reaching MKV Luxury. Please enter your message below:\n\n",
    "origin": "website",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b223a20b5e49310dec204fa": {
    "agent": "Reham-MKV",
@@ -10129,7 +10000,7 @@
    "date": "2026-12-16",
    "first_text": "You can send me wich sport car i can drive? With price \nNo deposit \n1 day",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b22db862aeedb52633bbf14": {
    "ad_id": "120253260265110594",
@@ -10146,7 +10017,7 @@
   "6b22debe5796adaac2ad0ecd": {
    "ad_id": "120254660625420572",
    "ad_name": "Chat with us",
-   "agent": "Unassigned",
+   "agent": "MKV Luxury",
    "channel": "Rent to Own",
    "contact": "6b22debe5796adaac2ad0ec3",
    "date": "2026-12-16",
@@ -10243,7 +10114,7 @@
    "date": "2026-12-17",
    "first_text": "Hello,\nWe wanna rent Porsche 911 and Huracan convertible for 02-03.01.2027. We n",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b22ff4e5218544887265eeb": {
    "agent": "Tapan-MKV",
@@ -10320,14 +10191,14 @@
   "6b236e592aeedb5263456730": {
    "ad_id": "120253260265110594",
    "ad_name": "MKV Luxury Car Rental Dubai",
-   "agent": "Unassigned",
+   "agent": "Reham-MKV",
    "channel": "Car Rental",
    "contact": "6b236e592aeedb5263456722",
    "date": "2026-12-17",
    "first_text": "What is the rental duration?",
    "origin": "meta_ad",
    "placement": "Facebook",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b2370335796adaac2b5ff98": {
    "agent": "Reham-MKV",
@@ -10336,7 +10207,7 @@
    "date": "2026-12-17",
    "first_text": "UID:AFcsz9 Thank you for reaching MKV Luxury. Please enter your message below:he",
    "origin": "website",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b23717a5796adaac2b63a0e": {
    "ad_id": "120253260625770594",
@@ -10357,7 +10228,7 @@
    "date": "2026-12-17",
    "first_text": "Hi do you have a Nissan GTR for rent ?",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b237d7c5796adaac2b87b08": {
    "agent": "MKV Luxury",
@@ -10378,7 +10249,7 @@
    "first_text": "Can I learn more about your business?",
    "origin": "meta_ad",
    "placement": "Facebook",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b2383fc5796adaac2b9d64d": {
    "agent": "Reham-MKV",
@@ -10387,17 +10258,500 @@
    "date": "2026-12-17",
    "first_text": "Hello",
    "origin": "direct",
-   "status": "OPEN"
+   "status": "CLOSE"
   },
   "6b2387f92aeedb52634a7705": {
-   "agent": "Unassigned",
+   "agent": "Tapan-MKV",
    "channel": "Main",
    "contact": "6b2387f82aeedb52634a76f8",
    "date": "2026-12-17",
    "first_text": "hello",
    "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b238fd67e6df0508447c987": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b238fd67e6df0508447c97c",
+   "date": "2026-12-17",
+   "first_text": "",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b2394895796adaac2bd46cc": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b2394895796adaac2bd46c3",
+   "date": "2026-12-17",
+   "first_text": "hello",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b23958b80bb3802b857ef1a": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b23958b80bb3802b857ef0f",
+   "date": "2026-12-17",
+   "first_text": "",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b2396e935937b75199638f7": {
+   "ad_id": "120253071269750594",
+   "ad_name": "Mercedes G63 from AED 1,399/day",
+   "agent": "Reham-MKV",
+   "channel": "Car Rental",
+   "contact": "6b2396e935937b75199638ee",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "CLOSE"
+  },
+  "6b2397002aeedb52634dab73": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b2397002aeedb52634dab6a",
+   "date": "2026-12-17",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b2397a42150dfdfe153276e": {
+   "ad_id": "120254660625400572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b2397a42150dfdfe1532765",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b23bbd22aeedb526354d627": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b23bbd22aeedb526354d61e",
+   "date": "2026-12-17",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b23c5902150dfdfe15aa296": {
+   "agent": "Reham-MKV",
+   "channel": "Main",
+   "contact": "6b1f79d73ec131da421569a2",
+   "date": "2026-12-17",
+   "first_text": "hello",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b23c5e92aeedb526356e144": {
+   "ad_id": "120254660625400572",
+   "ad_name": "Chat with us",
+   "agent": "Bot: RTO MKV",
+   "channel": "Rent to Own",
+   "contact": "6b23c5e92aeedb526356e13a",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b23c7b735937b75199c3783": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b23c7b735937b75199c377a",
+   "date": "2026-12-17",
+   "first_text": "Hello, I hope you are doing well. I wanted to enquire if your company currently ",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b23c8762aeedb5263576800": {
+   "agent": "Bot: Rent To Own Welcome Bot",
+   "channel": "Rent to Own",
+   "contact": "6b23c8762aeedb52635767f6",
+   "date": "2026-12-17",
+   "first_text": "Hi, Good Afternoon",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b23ca26f6f74874bfca17e1": {
+   "ad_id": "120253260265110594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b23ca26f6f74874bfca17d8",
+   "date": "2026-12-17",
+   "first_text": "What is the rental duration?",
+   "origin": "meta_ad",
+   "placement": "Meta",
+   "status": "OPEN"
+  },
+  "6b23d6c01fc58831181aa591": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Tapan-MKV",
+   "channel": "Car Rental",
+   "contact": "6b23d6c01fc58831181aa588",
+   "date": "2026-12-17",
+   "first_text": "Hy",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "CLOSE"
+  },
+  "6b23dfe0f6f74874bfcdd27c": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b23dfe0f6f74874bfcdd273",
+   "date": "2026-12-17",
+   "first_text": "Hi! I’m a digital marketer specializing in Meta Ads and business growth strategi",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b23e24b5b81c66618b8a678": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b23dfe0f6f74874bfcdd273",
+   "date": "2026-12-17",
+   "first_text": "",
+   "origin": "outbound",
+   "status": "CLOSE"
+  },
+  "6b23e59135937b75199fe63a": {
+   "ad_id": "120253260342540594",
+   "ad_name": "Morgan Supersport - Zero Deposit",
+   "agent": "Reham-MKV",
+   "channel": "Car Rental",
+   "contact": "6b23e59135937b75199fe631",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "CLOSE"
+  },
+  "6b23e69c2150dfdfe1603662": {
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b23e69c2150dfdfe1603658",
+   "date": "2026-12-17",
+   "first_text": "Hi, I'm interested in Rent to Own",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b23ead02aeedb52635e4f92": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b23ead02aeedb52635e4f89",
+   "date": "2026-12-17",
+   "first_text": "What’s happening bro what cars have you got",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b23eed72150dfdfe1618def": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Tapan-MKV",
+   "channel": "Car Rental",
+   "contact": "6b23eed72150dfdfe1618de6",
+   "date": "2026-12-17",
+   "first_text": "Hi",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "CLOSE"
+  },
+  "6b23fb592150dfdfe1637fa9": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b23fb592150dfdfe1637f9f",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b23fc711fc5883118204cd4": {
+   "agent": "Tapan-MKV",
+   "channel": "Instagram",
+   "contact": "6b23fc711fc5883118204cc9",
+   "date": "2026-12-17",
+   "first_text": "What is the rental duration and cost?",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b2400c81fc588311820ead4": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b2400c81fc588311820eac5",
+   "date": "2026-12-17",
+   "first_text": "Hlo",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b240b3e2150dfdfe165ba9e": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b240b3e2150dfdfe165ba94",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Instagram",
+   "status": "OPEN"
+  },
+  "6b2410541fc588311822ed27": {
+   "ad_id": "120253260265110594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6b2410541fc588311822ed1e",
+   "date": "2026-12-17",
+   "first_text": "What is the rental duration?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "CLOSE"
+  },
+  "6b2410f25796adaac2d42d94": {
+   "agent": "Unassigned",
+   "channel": "Main",
+   "contact": "6b2410f25796adaac2d42d8b",
+   "date": "2026-12-17",
+   "first_text": "Hi, I'd like to rent a luxury car",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b241afd2aeedb5263662193": {
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b241afd2aeedb5263662189",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b241afe2150dfdfe1678885": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b241afe2150dfdfe167887c",
+   "date": "2026-12-17",
+   "first_text": "Hi, I'd like to rent a luxury car",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b241e332aeedb5263668220": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6b241e332aeedb5263668217",
+   "date": "2026-12-17",
+   "first_text": "Is anyone available to chat?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "CLOSE"
+  },
+  "6b2420835796adaac2d608d9": {
+   "ad_id": "120253260265110594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Rafithath-MKV",
+   "channel": "Car Rental",
+   "contact": "6b2420835796adaac2d608d0",
+   "date": "2026-12-17",
+   "first_text": "Is insurance included in the price?",
+   "origin": "meta_ad",
+   "placement": "Meta",
+   "status": "OPEN"
+  },
+  "6b24280535937b7519a5abf1": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b24280535937b7519a5abe8",
+   "date": "2026-12-17",
+   "first_text": "Hello",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b24288a2150dfdfe168a2eb": {
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b24288a2150dfdfe168a2e2",
+   "date": "2026-12-17",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b242b6b35937b7519a5d63f": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b242b6b35937b7519a5d636",
+   "date": "2026-12-17",
+   "first_text": "UID:qmYSmb Thank you for reaching MKV Luxury. Please enter your message below:",
+   "origin": "website",
+   "status": "OPEN"
+  },
+  "6b242e0935937b7519a5edf0": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b242e0935937b7519a5ede7",
+   "date": "2026-12-17",
+   "first_text": "Hi, can you manage my financed 2021 Dodge Challenger Scat Pack for rent on reven",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b2435552aeedb52636895bf": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b2435552aeedb52636895b6",
+   "date": "2026-12-17",
+   "first_text": "Can I learn more about your business?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b2451882150dfdfe16a8b0d": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b2451882150dfdfe16a8b03",
+   "date": "2026-12-18",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b245360f6f74874bfd9b12a": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b245360f6f74874bfd9b121",
+   "date": "2026-12-18",
+   "first_text": "UID:wW3xaG Thank you for reaching MKV Luxury. Please enter your message below: H",
+   "origin": "website",
+   "status": "OPEN"
+  },
+  "6b245bed2aeedb52636a7e65": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b245bed2aeedb52636a7e5c",
+   "date": "2026-12-18",
+   "first_text": "UID:WB469w Thank you for reaching MKV Luxury. Please enter your message below:",
+   "origin": "website",
+   "status": "OPEN"
+  },
+  "6b2462e0f6f74874bfda220f": {
+   "ad_id": "120254660625420572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b2462e0f6f74874bfda2205",
+   "date": "2026-12-18",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b246912f6f74874bfda4d5d": {
+   "agent": "Rafithath-MKV",
+   "channel": "Main",
+   "contact": "6b246912f6f74874bfda4d54",
+   "date": "2026-12-18",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "OPEN"
+  },
+  "6b24ac525796adaac2dd3561": {
+   "ad_id": "120253260625770594",
+   "ad_name": "MKV Luxury Car Rental Dubai",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b24ac525796adaac2dd3558",
+   "date": "2026-12-18",
+   "first_text": "Can I learn more about your business?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b24b8eff6f74874bfde49c1": {
+   "ad_id": "120254660625400572",
+   "ad_name": "Chat with us",
+   "agent": "Unassigned",
+   "channel": "Rent to Own",
+   "contact": "6b24b8eff6f74874bfde49b7",
+   "date": "2026-12-18",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b24be152150dfdfe16f8f79": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b23dfe0f6f74874bfcdd273",
+   "date": "2026-12-18",
+   "first_text": "Yes sir I am here to grow your business",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b24c0951fc58831182c5a33": {
+   "agent": "Tapan-MKV",
+   "channel": "Car Rental",
+   "contact": "6b23eed72150dfdfe1618de6",
+   "date": "2026-12-18",
+   "first_text": "I need your response please",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b24c31b32e0650a9a4e7826": {
+   "agent": "Tapan-MKV",
+   "channel": "Car Rental",
+   "contact": "6b23eed72150dfdfe1618de6",
+   "date": "2026-12-18",
+   "first_text": "",
+   "origin": "outbound",
+   "status": "CLOSE"
+  },
+  "6b24d13e2aeedb52637443c1": {
+   "ad_id": "120253071269750594",
+   "ad_name": "Mercedes G63 from AED 1,399/day",
+   "agent": "Unassigned",
+   "channel": "Car Rental",
+   "contact": "6b24d13e2aeedb52637443b8",
+   "date": "2026-12-18",
+   "first_text": "Hello! Can I get more info on this?",
+   "origin": "meta_ad",
+   "placement": "Facebook",
+   "status": "OPEN"
+  },
+  "6b24d1d02150dfdfe17279d2": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b24d1d02150dfdfe17279c9",
+   "date": "2026-12-18",
+   "first_text": "Hi",
+   "origin": "direct",
+   "status": "CLOSE"
+  },
+  "6b24d54f1fc58831182f610d": {
+   "agent": "Tapan-MKV",
+   "channel": "Main",
+   "contact": "6b2370335796adaac2b5ff8f",
+   "date": "2026-12-18",
+   "first_text": "What is excess in case of accident ? Good to know",
+   "origin": "direct",
    "status": "OPEN"
   }
  },
- "updated": "2026-12-17T11:00:36+04:00"
+ "updated": "2026-12-18T11:00:50+04:00"
 }
